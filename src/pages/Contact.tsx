@@ -162,19 +162,45 @@ export default function Contact() {
   }, []);
 
   // Submit letter
-  const handleLetterSubmit = (e: React.FormEvent) => {
+  const handleLetterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
+    
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "YOUR_WEB3FORMS_ACCESS_KEY", // REPLACE WITH YOUR KEY
+          name: name,
+          email: email,
+          intent: intent,
+          message: note || "No additional note provided.",
+          subject: `New Portfolio Contact from ${name}`
+        }),
+      });
+
+      if (response.ok) {
+        setIsSubmitSuccess(true);
+        setName('');
+        setEmail('');
+        setNote('');
+        setTimeout(() => setIsSubmitSuccess(false), 5000);
+      } else {
+        console.error("Form submission failed");
+        alert("Failed to send message. Please try again later.");
+      }
+    } catch (error) {
+      console.error("Error submitting form", error);
+      alert("Failed to send message. Please try again later.");
+    } finally {
       setIsSubmitting(false);
-      setIsSubmitSuccess(true);
-      setName('');
-      setEmail('');
-      setNote('');
-      setTimeout(() => setIsSubmitSuccess(false), 5000);
-    }, 1600);
+    }
   };
 
 
@@ -229,6 +255,7 @@ export default function Contact() {
                   <span>My name is</span>
                   <input
                     type="text"
+                    name="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -237,6 +264,7 @@ export default function Contact() {
                   />
                   <span>and I want to connect regarding</span>
                   <select
+                    name="intent"
                     value={intent}
                     onChange={(e) => setIntent(e.target.value)}
                     className="border-b border-gold/30 focus:border-gold bg-obsidian outline-none py-0.5 px-1 font-sans text-sm text-gold-light cursor-pointer select-none transition-colors"
@@ -253,6 +281,7 @@ export default function Contact() {
                   <span>You can reach me at</span>
                   <input
                     type="email"
+                    name="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -265,11 +294,14 @@ export default function Contact() {
                 <div className="space-y-3 pt-2">
                   <span className="block text-sm font-sans uppercase font-bold tracking-widest text-gold-dark">A short note:</span>
                   <textarea
+                    name="message"
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Write a brief overview of what you have in mind..."
                     className="w-full h-24 border-b border-gold/30 focus:border-gold bg-transparent outline-none py-1.5 px-2 font-sans text-sm placeholder-gold/35 text-white transition-colors resize-none"
                   />
+                  <input type="hidden" name="_subject" value={`New Portfolio Contact from ${name || 'Visitor'}`} />
+                  <input type="hidden" name="_captcha" value="true" />
                 </div>
               </div>
 
