@@ -25,7 +25,7 @@ const BOOKS_DATA: BookItem[] = [
     accentColor: "text-gold",
     tags: ["Novel", "Self-Discovery"],
     releasingSoon: true,
-    coverImage: "", // USER: Put the image in the 'public' folder and add the file name here (e.g., '/book-cover.png') when ready!
+    coverImage: "/the-silence-cover.png", 
   }
 ];
 
