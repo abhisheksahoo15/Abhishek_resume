@@ -7,6 +7,15 @@ interface CommandOutput {
   type: 'input' | 'system' | 'error' | 'success';
 }
 
+// Konami Code sequence
+const konamiCode = [
+  'ArrowUp', 'ArrowUp',
+  'ArrowDown', 'ArrowDown',
+  'ArrowLeft', 'ArrowRight',
+  'ArrowLeft', 'ArrowRight',
+  'b', 'a'
+];
+
 export default function EasterEggs() {
   const [terminalActive, setTerminalActive] = useState(false);
   const [consoleHistory, setConsoleHistory] = useState<CommandOutput[]>([
@@ -16,14 +25,6 @@ export default function EasterEggs() {
   const inputRef = useRef<HTMLInputElement>(null);
   const historyEndRef = useRef<HTMLDivElement>(null);
 
-  // Konami Code sequence
-  const konamiCode = [
-    'ArrowUp', 'ArrowUp',
-    'ArrowDown', 'ArrowDown',
-    'ArrowLeft', 'ArrowRight',
-    'ArrowLeft', 'ArrowRight',
-    'b', 'a'
-  ];
   const keysPressed = useRef<string[]>([]);
 
   useEffect(() => {

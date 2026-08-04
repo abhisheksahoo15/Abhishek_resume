@@ -10,7 +10,7 @@ interface BlogPost {
   category: string;
 }
 
-export const BLOGS_DATA: BlogPost[] = [
+const BLOGS_DATA: BlogPost[] = [
   {
     title: "The Discipline Nobody Claps For",
     excerpt: "A note on the private hours, quiet sacrifices, and daily promises that build a person long before the world sees the result.",
