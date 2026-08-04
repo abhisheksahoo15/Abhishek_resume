@@ -10,28 +10,22 @@ interface BookItem {
   coverBorder: string;
   accentColor: string;
   tags: string[];
+  releasingSoon?: boolean;
+  coverImage?: string; // Placeholder for the actual image
 }
 
 const BOOKS_DATA: BookItem[] = [
   {
-    title: "The Fire I Carry Quietly",
-    subtitle: "Notes on discipline, faith, and becoming",
-    description: "A personal book in progress about ambition without noise: the private hunger to grow, the patience to keep learning, and the courage to stay loyal to a goal.",
-    year: "Writing 2026",
+    title: "The Silence That Taught Me Everything",
+    subtitle: "A Novel",
+    description: "Sometimes, the loudest lessons come from the deepest silence. A journey within. A life forever changed.",
+    year: "Releasing Soon",
     coverBg: "bg-gradient-to-b from-[#1C1625] to-[#0A070F]",
-    coverBorder: "border-magenta/20",
-    accentColor: "text-magenta",
-    tags: ["Inner Voice", "Discipline"]
-  },
-  {
-    title: "Letters From My Pen",
-    subtitle: "Essays from Odisha, Bengaluru, and the road between",
-    description: "A collection of essays and letters about campus life, friendship, community, responsibility, and the moments that teach a person how to become steady.",
-    year: "Drafting 2026",
-    coverBg: "bg-gradient-to-b from-[#16222F] to-[#070D14]",
-    coverBorder: "border-cyan/25",
-    accentColor: "text-cyan",
-    tags: ["Personal Essays", "Campus Life"]
+    coverBorder: "border-gold/20",
+    accentColor: "text-gold",
+    tags: ["Novel", "Self-Discovery"],
+    releasingSoon: true,
+    coverImage: "", // USER: Put the image in the 'public' folder and add the file name here (e.g., '/book-cover.png') when ready!
   }
 ];
 
@@ -88,23 +82,37 @@ export default function Books() {
               
               {/* Virtual 3D Book Cover Badge */}
               <div 
-                className={`w-36 h-52 shrink-0 rounded-2xl border ${book.coverBorder} ${book.coverBg} p-6 flex flex-col justify-between shadow-[0_8px_30px_rgb(0,0,0,0.6)] group-hover:-translate-y-3 group-hover:scale-[1.03] transition-all duration-500 relative cursor-pointer overflow-hidden`}
+                className={`w-40 h-56 md:w-36 md:h-52 shrink-0 rounded-2xl border ${book.coverBorder} ${book.coverBg} p-6 flex flex-col justify-between shadow-[0_8px_30px_rgb(0,0,0,0.6)] group-hover:-translate-y-3 group-hover:scale-[1.03] transition-all duration-500 relative cursor-pointer overflow-hidden`}
                 data-cursor="Open Book"
               >
-                <div className="absolute inset-0 noise-overlay opacity-15" />
+                {/* Book Cover Image Placeholder */}
+                {book.coverImage ? (
+                  <img src={book.coverImage} alt={book.title} className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay z-0 transition-opacity duration-500 group-hover:opacity-80" />
+                ) : (
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent opacity-20 z-0 mix-blend-overlay" />
+                )}
+
+                {/* Releasing Soon Banner */}
+                {book.releasingSoon && (
+                  <div className="absolute top-5 -right-9 bg-gradient-to-r from-magenta to-purple-600 text-white text-[7px] font-bold uppercase tracking-[0.2em] px-10 py-1.5 rotate-45 shadow-lg shadow-magenta/20 z-20 whitespace-nowrap">
+                    Releasing Soon
+                  </div>
+                )}
+
+                <div className="absolute inset-0 noise-overlay opacity-15 z-0" />
                 
                 {/* Book spine line overlay */}
-                <div className="absolute top-0 bottom-0 left-2 w-[1px] bg-white/5 shadow-[0_0_3px_white]" />
+                <div className="absolute top-0 bottom-0 left-2 w-[1px] bg-white/10 shadow-[0_0_3px_white] z-10" />
 
                 <div className="space-y-2 relative z-10 text-left">
                   <Feather className={`h-5 w-5 ${book.accentColor}`} />
-                  <h4 className="text-[13px] font-serif font-medium text-white leading-tight mt-2">{book.title}</h4>
-                  <p className="text-[8px] font-sans text-warmGray/80 tracking-wide font-light">{book.subtitle}</p>
+                  <h4 className="text-[13px] font-serif font-medium text-white leading-tight mt-2 drop-shadow-md">{book.title}</h4>
+                  <p className="text-[8px] font-sans text-warmGray/90 tracking-wide font-light drop-shadow-md">{book.subtitle}</p>
                 </div>
 
-                <div className="flex justify-between items-center text-[7px] font-sans text-gold-dark tracking-wider relative z-10">
-                  <span>A. SAHOO</span>
-                  <span>VOL. I</span>
+                <div className="flex justify-between items-center text-[7px] font-sans text-gold-dark tracking-wider relative z-10 mt-4">
+                  <span className="drop-shadow-md">A. SAHOO</span>
+                  <span className="drop-shadow-md">VOL. I</span>
                 </div>
               </div>
 

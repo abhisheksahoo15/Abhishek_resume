@@ -251,40 +251,24 @@ export default function Home({ onNavigate }: { onNavigate: (sec: string) => void
       <div className="absolute right-[18%] top-[14%] h-96 w-96 rounded-full bg-gold/5 blur-[120px] pointer-events-none" />
       <div className="absolute inset-0 noise-overlay opacity-25 pointer-events-none" />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-6rem)] w-full max-w-7xl flex-col justify-center">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-6rem)] w-full max-w-7xl flex-col-reverse lg:flex-row items-center justify-center lg:justify-between gap-12 lg:gap-8 pt-10 lg:pt-0">
+        
+        {/* Left Column: Text Content */}
         <motion.div
           initial={{ opacity: 0, x: -28, filter: 'blur(8px)' }}
           animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-20 w-full max-w-3xl text-left"
+          className="relative z-20 w-full max-w-3xl lg:w-3/5 text-left flex flex-col justify-center"
         >
-          <div className="mb-8 flex items-center gap-3 text-[10px] font-sans uppercase tracking-[0.38em] text-gold">
+          <div className="mb-6 flex items-center gap-3 text-[10px] font-sans uppercase tracking-[0.38em] text-gold">
             <Sparkles className="h-4 w-4 text-magenta animate-pulse" />
             <span>Portfolio // Work // Writing // Community</span>
           </div>
 
           <div className="relative isolate">
-            <motion.img
-              src="/hero-cutout.png"
-              alt="Abhishek Sahoo"
-              initial={{ opacity: 0, y: 28, scale: 0.98 }}
-              animate={{ opacity: 0.88, y: 0, scale: 1 }}
-              transition={{ delay: 0.15, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              style={{
-                WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 82%, rgba(0,0,0,0.72) 90%, transparent 100%)',
-                maskImage: 'linear-gradient(to bottom, black 0%, black 82%, rgba(0,0,0,0.72) 90%, transparent 100%)',
-              }}
-              className="pointer-events-none absolute left-[56%] top-[-5.2rem] z-0 hidden h-[560px] max-w-none -translate-x-1/2 object-contain opacity-92 drop-shadow-[0_52px_110px_rgba(0,0,0,0.82)] md:block lg:left-[66%] lg:h-[670px] xl:left-[70%] xl:h-[735px]"
-            />
-            <div className="absolute left-[56%] top-12 z-[-1] hidden h-[30rem] w-[24rem] -translate-x-1/2 rounded-full bg-black/55 blur-[72px] md:block lg:left-[66%] xl:left-[70%]" />
-            <div className="absolute left-[52%] top-[-1rem] z-[-1] hidden h-[31rem] w-[31rem] -translate-x-1/2 rounded-full bg-cyan/20 blur-[105px] md:block lg:left-[62%] xl:left-[66%]" />
-            <div className="absolute left-[64%] top-24 z-[-1] hidden h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-magenta/18 blur-[110px] md:block lg:left-[72%] xl:left-[76%]" />
-            <div className="absolute left-[60%] top-8 z-[-1] hidden h-[25rem] w-[18rem] -translate-x-1/2 rotate-12 rounded-full bg-gold/16 blur-[72px] md:block lg:left-[68%] xl:left-[72%]" />
-            <div className="absolute left-[58%] top-[23.5rem] z-[-1] hidden h-24 w-[30rem] -translate-x-1/2 rounded-full bg-black/55 blur-[55px] md:block lg:left-[68%] lg:top-[27rem] xl:left-[72%] xl:top-[30rem]" />
-
-            <h1 className="relative z-10 font-display text-[4.4rem] sm:text-7xl md:text-8xl xl:text-[8.6rem] font-light leading-[0.9] tracking-[0.04em] uppercase text-white drop-shadow-[0_18px_45px_rgba(0,0,0,0.55)]">
+            <h1 className="relative z-10 font-display text-[4rem] sm:text-7xl md:text-8xl xl:text-[8rem] font-light leading-[0.95] tracking-[0.02em] uppercase text-white drop-shadow-[0_18px_45px_rgba(0,0,0,0.55)]">
               <span className="block">Abhishek</span>
-              <span className="block bg-gradient-to-r from-cyan via-gold to-magenta bg-clip-text text-transparent normal-case tracking-normal">Sahoo.</span>
+              <span className="block bg-gradient-to-r from-cyan via-gold to-magenta bg-clip-text text-transparent normal-case tracking-normal pb-2">Sahoo.</span>
             </h1>
           </div>
 
@@ -362,32 +346,31 @@ export default function Home({ onNavigate }: { onNavigate: (sec: string) => void
           </motion.div>
         </motion.div>
 
+        {/* Right Column: Hero Image */}
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.32, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 flex min-h-[430px] items-center justify-center md:hidden"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.2, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 w-full lg:w-2/5 flex items-center justify-center min-h-[400px] lg:min-h-[650px]"
         >
-          <img src="/hero-cutout.png" alt="Abhishek Sahoo" className="h-[430px] max-w-none object-contain drop-shadow-[0_35px_80px_rgba(0,0,0,0.7)]" />
-        </motion.div>
+          {/* Background Ambient Blurs for Image */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[20rem] w-[20rem] lg:h-[30rem] lg:w-[24rem] rounded-full bg-black/55 blur-[60px] md:blur-[72px] z-[-1]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[22rem] w-[22rem] lg:h-[31rem] lg:w-[31rem] rounded-full bg-cyan/20 blur-[80px] md:blur-[105px] z-[-1]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[20rem] w-[20rem] lg:h-[30rem] lg:w-[30rem] rounded-full bg-magenta/15 blur-[90px] md:blur-[110px] z-[-1]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[15rem] w-[15rem] lg:h-[25rem] lg:w-[18rem] rotate-12 rounded-full bg-gold/15 blur-[60px] md:blur-[72px] z-[-1]" />
 
-        <motion.div
-          initial={{ opacity: 0, x: 26, filter: 'blur(8px)' }}
-          animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-          transition={{ delay: 0.42, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute bottom-24 right-0 z-20 hidden max-w-sm xl:block"
-        >
-          <div className="mb-5 text-[10px] font-sans uppercase tracking-[0.42em] text-platinum/45">- Introduction</div>
-          <h2 className="max-w-sm font-sans text-2xl md:text-3xl font-semibold leading-tight text-white">
-            A restless heart, a steady hand, and a promise to keep becoming better.
-          </h2>
-          <p className="mt-7 max-w-sm text-sm leading-relaxed text-warmGray">
-            My work is my proof. My writing is my inner voice. My community is the reason the journey should matter beyond me.
-          </p>
-          <button onClick={() => onNavigate('philosophy')} className="group mt-8 inline-flex items-center gap-5 text-sm font-bold text-gold underline decoration-gold/60 underline-offset-4 transition hover:text-gold-light" data-cursor="My Story">
-            <span>My story</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </button>
+          <motion.img
+            src="/hero-cutout.png"
+            alt="Abhishek Sahoo"
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 0.95, y: 0 }}
+            transition={{ delay: 0.15, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            style={{
+              WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 82%, rgba(0,0,0,0.72) 90%, transparent 100%)',
+              maskImage: 'linear-gradient(to bottom, black 0%, black 82%, rgba(0,0,0,0.72) 90%, transparent 100%)',
+            }}
+            className="relative z-10 h-[450px] sm:h-[550px] lg:h-[670px] xl:h-[735px] max-w-none object-contain drop-shadow-[0_40px_80px_rgba(0,0,0,0.8)] pointer-events-none"
+          />
         </motion.div>
       </div>
 
